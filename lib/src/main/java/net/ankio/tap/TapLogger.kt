@@ -18,13 +18,12 @@ package net.ankio.tap
 import android.util.Log
 
 /**
- * `:tap` 模块统一日志入口：子标签 + 正文，宿主可通过 [hook] 转发到 [net.ankio.auto.storage.Logger]；
- * 未设置 [hook] 时使用 [android.util.Log]，主 tag 为 [LOG_TAG]（默认 `OCR`，与现有 OCR 日志一致）。
+ * 统一日志入口：子标签 + 正文，宿主可通过 [hook] 转发到自己的日志系统；
+ * 未设置 [hook] 时使用 [android.util.Log]，主 tag 为 [LOG_TAG]。
  */
 object TapLogger {
 
-    /** 与 OCR 主流程同 tag，便于 `adb logcat -s OCR` 一条链路看完。 */
-    const val LOG_TAG: String = "OCR"
+    const val LOG_TAG: String = "Tap"
 
     /**
      * 可选转发：(priority, line, throwable)，其中 line 已含格式 `[subTag] message`。
